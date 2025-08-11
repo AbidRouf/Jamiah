@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Events &amp; Services – Jamia Al Hafsah</title>
+  <meta
+    name="description"
+    content="Discover upcoming events and regular services at Jamia Al Hafsah, Neasden Islamic Educational &amp; Cultural Centre."
+  />
+  <!-- Favicon -->
+  <link rel="icon" href="assets/jamia-icon.png" />
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              DEFAULT: '#1FB773',
+              dark: '#0A1B1B',
+              light: '#E6F4F1',
+              gold: '#C79A2D',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    .card { border-radius: 0.75rem; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08); }
+  </style>
+</head>
+<body class="bg-white text-slate-800 flex flex-col min-h-screen">
+  <!-- Header / Navigation -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-gray-200 shadow-sm">
+    <div class="mx-auto max-w-7xl px-4 py-3 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <img src="assets/jamia-icon.png" alt="Jamia icon" class="h-9 w-9" />
+        <div class="leading-tight">
+          <p class="font-semibold tracking-wide text-lg">Jamia Al Hafsah</p>
+          <p class="text-xs text-slate-400">Neasden Islamic Centre</p>
+        </div>
+      </a>
+      <!-- Desktop nav -->
+      <nav class="hidden md:flex items-center gap-6 text-sm">
+        <a class="hover:text-brand" href="index.html">Home</a>
+        <a class="hover:text-brand" href="prayer-times.html">Prayer Times</a>
+        <a class="hover:text-brand text-brand" href="events.html">Events</a>
+        <a class="hover:text-brand" href="about.html">About</a>
+        <a class="hover:text-brand" href="gallery.html">Archive</a>
+        <a class="hover:text-brand" href="contact.html">Contact</a>
+        <a
+          class="ml-2 px-3 py-2 rounded-xl bg-brand text-white font-semibold hover:bg-emerald-500"
+          href="https://buy.stripe.com/6oE8zcaZ9f7H8ZW8ww"
+          target="_blank"
+          >Donate</a>
+      </nav>
+      <!-- Mobile menu button -->
+      <button id="menuBtn" class="md:hidden p-2 rounded-lg border border-gray-300">☰</button>
+    </div>
+    <!-- Mobile navigation panel -->
+    <div id="mobileNav" class="md:hidden hidden px-4 pb-4">
+      <div class="grid gap-2 text-sm">
+        <a class="px-3 py-2 rounded hover:bg-gray-100" href="index.html">Home</a>
+        <a class="px-3 py-2 rounded hover:bg-gray-100" href="prayer-times.html">Prayer Times</a>
+        <a class="px-3 py-2 rounded hover:bg-gray-100 text-brand" href="events.html">Events</a>
+        <a class="px-3 py-2 rounded hover:bg-gray-100" href="about.html">About</a>
+        <a class="px-3 py-2 rounded hover:bg-gray-100" href="gallery.html">Archive</a>
+        <a class="px-3 py-2 rounded hover:bg-gray-100" href="contact.html">Contact</a>
+        <a
+          class="px-3 py-2 rounded bg-brand text-white font-semibold"
+          href="https://buy.stripe.com/6oE8zcaZ9f7H8ZW8ww"
+          target="_blank"
+          >Donate</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 mx-auto max-w-7xl px-4 py-16">
+    <h1 class="text-4xl font-bold text-brand mb-4">Events &amp; Services</h1>
+    <p class="text-gray-600 mb-8 max-w-3xl">
+      Join us for our weekly services, educational classes and community gatherings. Below you
+      will find details of our regular programmes and special events. Everyone is welcome!
+    </p>
+    <div id="eventsList" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-100 border-t border-gray-200 py-8 text-sm text-gray-600 mt-auto">
+    <div class="mx-auto max-w-7xl px-4 grid md:grid-cols-3 gap-6">
+      <div>
+        <img src="assets/jamia-logo.png" alt="Jamia Al Hafsah" class="h-12 mb-3" />
+        <p>Jamia Al Hafsah – Neasden Islamic Educational &amp; Cultural Centre.</p>
+      </div>
+      <div>
+        <p class="font-semibold text-gray-800 mb-2">Address</p>
+        <p>30–34 Waterloo Rd, London NW2 7UH</p>
+      </div>
+      <div>
+        <p class="font-semibold text-gray-800 mb-2">Contact</p>
+        <p>Email: info@neasdenmosque.co.uk</p>
+        <p>Phone: +44 7961 039786</p>
+      </div>
+    </div>
+    <div class="border-t border-gray-200 mt-6 pt-4 text-center">
+      © <span id="footerYear"></span> Jamia Al Hafsah. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="shared.js"></script>
+</body>
+</html>

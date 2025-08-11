@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jamia Al Hafsah – Home</title>
+  <meta name="description" content="Jamia Al Hafsah – Neasden Islamic Educational & Cultural Centre. A beacon of faith, education and community in the heart of London.">
+  <!-- Favicon -->
+  <link rel="icon" href="assets/jamia-icon.png">
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              DEFAULT: '#1FB773',
+              dark: '#0A1B1B',
+              light: '#E6F4F1',
+              gold: '#C79A2D'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .card { border-radius: 0.75rem; box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
+  </style>
+</head>
+<body class="bg-white text-slate-800 flex flex-col min-h-screen">
+  <!-- Header / Navigation -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-gray-200 shadow-sm">
+    <div class="mx-auto max-w-7xl px-4 py-3 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <img src="assets/jamia-icon.png" alt="Jamia icon" class="h-9 w-9">
+        <div class="leading-tight">
+          <p class="font-semibold tracking-wide text-lg">Jamia Al Hafsah</p>
+          <p class="text-xs text-slate-400">Neasden Islamic Centre</p>
+        </div>
+      </a>
+      <!-- Desktop nav -->
+      <nav class="hidden md:flex items-center gap-6 text-sm">
+        <a class="hover:text-brand" href="index.html">Home</a>
+        <a class="hover:text-brand" href="prayer-times.html">Prayer Times</a>
+        <a class="hover:text-brand" href="events.html">Events</a>
+        <a class="hover:text-brand" href="about.html">About</a>
+        <a class="hover:text-brand" href="gallery.html">Archive</a>
+        <a class="hover:text-brand" href="contact.html">Contact</a>
+        <a class="ml-2 px-3 py-2 rounded-xl bg-brand text-white font-semibold hover:bg-emerald-500" href="https://buy.stripe.com/6oE8zcaZ9f7H8ZW8ww" target="_blank">Donate</a>
+      </nav>
+      <!-- Mobile menu button -->
+      <button id="menuBtn" class="md:hidden p-2 rounded-lg border border-white/15">☰</button>
+    </div>
+    <!-- Mobile navigation panel -->
+    <div id="mobileNav" class="md:hidden hidden px-4 pb-4">
+      <div class="grid gap-2 text-sm">
+        <a class="px-3 py-2 rounded hover:bg-gray-100" href="index.html">Home</a>
+        <a class="px-3 py-2 rounded hover:bg-gray-100" href="prayer-times.html">Prayer Times</a>
+        <a class="px-3 py-2 rounded hover:bg-gray-100" href="events.html">Events</a>
+        <a class="px-3 py-2 rounded hover:bg-gray-100" href="about.html">About</a>
+        <a class="px-3 py-2 rounded hover:bg-gray-100" href="gallery.html">Archive</a>
+        <a class="px-3 py-2 rounded hover:bg-gray-100" href="contact.html">Contact</a>
+        <a class="px-3 py-2 rounded bg-brand text-white font-semibold" href="https://buy.stripe.com/6oE8zcaZ9f7H8ZW8ww" target="_blank">Donate</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden h-[800px]">
+      <!-- background pattern -->
+      <!-- Lightened pattern and overlay to avoid dark theme -->
+  <img src="assets/hero.png" class="absolute inset-0 w-full h-full object-cover opacity-1" alt="Islamic geometric pattern">
+  <!-- Increase the opacity of the white overlay to brighten the hero section -->
+  <div class="absolute inset-0 from-white/90 to-white"></div>
+  <div class="relative z-10 mx-auto max-w-5xl px-4 flex flex-col justify-center items-center h-full text-center">
+  <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-brand mb-4">Jamia Al Hafsah</h1>
+        <!-- Use a darker text colour for the subtitle on the light hero -->
+        <p class="text-lg md:text-xl text-white mb-8">A beacon of faith, education and community in the heart of London</p>
+        <div class="flex flex-wrap justify-center gap-4">
+          <a href="#prayerHome" class="px-6 py-3 rounded-xl bg-brand text-white font-semibold hover:bg-emerald-500">Prayer Times</a>
+          <a href="https://buy.stripe.com/6oE8zcaZ9f7H8ZW8ww" target="_blank" class="px-6 py-3 rounded-xl border border-brand text-brand hover:bg-brand hover:text-white">Donate</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prayer Times (Home) -->
+    <section id="prayerHome" class="mx-auto max-w-7xl px-4 py-16">
+      <h2 class="text-3xl font-bold text-brand mb-4 text-center">Today's Prayer Times</h2>
+      <p class="text-gray-600 text-center max-w-3xl mx-auto mb-8">Stay spiritually connected. The times below are for London and follow the Jafari calculation method. The next upcoming prayer is highlighted.</p>
+      <div id="prayerHomeGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- Events Preview -->
+    <section class="mx-auto max-w-7xl px-4 py-16">
+      <h2 class="text-3xl font-bold text-brand mb-4 text-center">Upcoming Events</h2>
+      <p class="text-gray-600 text-center max-w-3xl mx-auto mb-8">Explore our regular services and special community gatherings.</p>
+      <div id="homeEvents" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      <div class="mt-6 text-center">
+        <a href="events.html" class="px-5 py-3 rounded-xl border border-brand text-brand hover:bg-brand hover:text-slate-950">View All Events</a>
+      </div>
+    </section>
+
+    <!-- About Preview -->
+    <section class="mx-auto max-w-6xl px-4 py-16 grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <h2 class="text-3xl font-bold text-brand mb-4">About Jamia Al Hafsah</h2>
+        <p class="text-gray-600 mb-4">Jamia Al Hafsah is a registered charity in London dedicated to advancing the religion of Islam and serving our diverse community. We provide a purpose‑built mosque, publish Islamic literature and offer classes in multiple languages while encouraging inter‑faith dialogue and youth activities.</p>
+        <a href="about.html" class="inline-block mt-2 px-5 py-3 rounded-xl border border-brand text-brand hover:bg-brand hover:text-slate-950">Learn More</a>
+      </div>
+      <div class="hidden md:block">
+        <img src="assets/jamia-logo.png" alt="Jamia Al Hafsah logo" class="max-w-full">
+      </div>
+    </section>
+
+    <!-- Donate & Contact CTA -->
+    <section class="bg-brand-light py-16 text-center">
+      <div class="mx-auto max-w-3xl px-4">
+        <h2 class="text-3xl font-bold text-brand mb-4">Support Your Community</h2>
+        <p class="text-slate-600 mb-6">Your generous contributions help build our mosque and fund educational programmes and community services.</p>
+        <div class="flex flex-wrap justify-center gap-4">
+          <a href="https://buy.stripe.com/6oE8zcaZ9f7H8ZW8ww" target="_blank" class="px-6 py-3 rounded-xl bg-brand text-white font-semibold hover:bg-emerald-500">Donate Now</a>
+          <a href="contact.html" class="px-6 py-3 rounded-xl border border-brand text-brand hover:bg-brand hover:text-white">Contact Us</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-100 border-t border-gray-200 py-8 text-sm text-gray-600">
+    <div class="mx-auto max-w-7xl px-4 grid md:grid-cols-3 gap-6">
+      <div>
+        <img src="assets/jamia-logo.png" alt="Jamia Al Hafsah" class="h-12 mb-3" />
+        <p>Jamia Al Hafsah – Neasden Islamic Educational &amp; Cultural Centre.</p>
+      </div>
+      <div>
+        <p class="font-semibold text-gray-800 mb-2">Address</p>
+        <p>30–34 Waterloo Rd, London NW2 7UH</p>
+      </div>
+      <div>
+        <p class="font-semibold text-gray-800 mb-2">Contact</p>
+        <p>Email: info@neasdenmosque.co.uk</p>
+        <p>Phone: +44 7961 039786</p>
+      </div>
+    </div>
+    <div class="border-t border-gray-200 mt-6 pt-4 text-center">
+      © <span id="footerYear"></span> Jamia Al Hafsah. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Shared JavaScript -->
+  <script src="shared.js"></script>
+</body>
+</html>
